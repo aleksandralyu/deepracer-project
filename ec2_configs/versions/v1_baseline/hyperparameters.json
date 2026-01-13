@@ -1,0 +1,49 @@
+{
+    "_comment": "═══════════════════════════════════════════════════════════════",
+    "_comment_header": "HYPERPARAMETERS - Version 1: CPU-Optimized Baseline",
+    "_comment_author": "Aleksandra Lyubarskaja | 2026-01-13 | run_001_baseline",
+    "_comment_strategy": "Conservative settings optimized for CPU training. Prioritizes stability over speed.",
+    "_comment_separator": "═══════════════════════════════════════════════════════════════",
+    
+    "_comment_batch_size": "Number of training examples used in one iteration. Larger = more stable but slower. 64 is good for CPU.",
+    "batch_size": 64,
+    
+    "_comment_beta_entropy": "Encourages exploration by adding randomness. Higher = more exploration. 0.01 = moderate exploration.",
+    "beta_entropy": 0.01,
+    
+    "_comment_discount_factor": "How much future rewards matter (0-1). 0.99 = highly values long-term rewards (finishing lap).",
+    "discount_factor": 0.99,
+    
+    "_comment_e_greedy_value": "Probability of random action (exploration). 0.05 = 5% random, 95% learned policy.",
+    "e_greedy_value": 0.05,
+    
+    "_comment_epsilon_steps": "Steps to decay exploration. After 10000 steps, exploration reduces gradually.",
+    "epsilon_steps": 10000,
+    
+    "_comment_exploration_type": "categorical = choose actions based on probability distribution (standard for discrete actions).",
+    "exploration_type": "categorical",
+    
+    "_comment_loss_type": "huber = robust to outliers, combines benefits of MSE and MAE. Good for noisy rewards.",
+    "loss_type": "huber",
+    
+    "_comment_lr": "Learning rate - how fast network weights update. 0.0003 is standard. Lower = more stable, slower.",
+    "lr": 0.0003,
+    
+    "_comment_num_episodes_between_training": "Collect 20 episodes of experience before updating network. Balances data collection and learning.",
+    "num_episodes_between_training": 20,
+    
+    "_comment_num_epochs": "Number of times to process each batch. 5 epochs = good balance for CPU training.",
+    "num_epochs": 5,
+    
+    "_comment_stack_size": "Number of consecutive frames to stack as input. 1 = only current frame (simpler).",
+    "stack_size": 1,
+    
+    "_comment_term_cond_avg_score": "Training stops if average reward exceeds 350. May not be reached on first run.",
+    "term_cond_avg_score": 350.0,
+    
+    "_comment_term_cond_max_episodes": "Maximum episodes before training stops. 1000 episodes ≈ 8-10 hours on CPU.",
+    "term_cond_max_episodes": 1000,
+    
+    "_comment_sac_alpha": "Only used if training_algorithm is SAC (we use PPO, so ignored). Controls exploration in SAC.",
+    "sac_alpha": 0.2
+}

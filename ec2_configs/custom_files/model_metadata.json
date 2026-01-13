@@ -1,0 +1,45 @@
+{
+    "_comment_action_space": "Defines the discrete actions available to the agent. Each action is a combination of steering angle (degrees) and speed (m/s). Current configuration: 15 actions with 3 speed levels and 5 steering angles.",
+    
+    "_comment_strategy": "Version 1: Conservative baseline with moderate speeds. Includes variety to allow learning speed adaptation on different track sections.",
+    
+    "_comment_steering_angles": "Range from -30° (hard right) to +30° (hard left) in 15° increments. Provides good maneuverability while avoiding over-aggressive turns.",
+    
+    "_comment_speeds": "0.6 m/s (slow), 1.0 m/s (moderate), 1.5 m/s (fast). Allows car to learn when to slow down for turns and speed up on straights.",
+    
+    "action_space": [
+        {"steering_angle": -30, "speed": 0.6, "_description": "Hard right, slow"},
+        {"steering_angle": -30, "speed": 1.0, "_description": "Hard right, moderate"},
+        {"steering_angle": -30, "speed": 1.5, "_description": "Hard right, fast"},
+        
+        {"steering_angle": -15, "speed": 0.6, "_description": "Gentle right, slow"},
+        {"steering_angle": -15, "speed": 1.0, "_description": "Gentle right, moderate"},
+        {"steering_angle": -15, "speed": 1.5, "_description": "Gentle right, fast"},
+        
+        {"steering_angle": 0, "speed": 0.6, "_description": "Straight, slow"},
+        {"steering_angle": 0, "speed": 1.0, "_description": "Straight, moderate"},
+        {"steering_angle": 0, "speed": 1.5, "_description": "Straight, fast"},
+        
+        {"steering_angle": 15, "speed": 0.6, "_description": "Gentle left, slow"},
+        {"steering_angle": 15, "speed": 1.0, "_description": "Gentle left, moderate"},
+        {"steering_angle": 15, "speed": 1.5, "_description": "Gentle left, fast"},
+        
+        {"steering_angle": 30, "speed": 0.6, "_description": "Hard left, slow"},
+        {"steering_angle": 30, "speed": 1.0, "_description": "Hard left, moderate"},
+        {"steering_angle": 30, "speed": 1.5, "_description": "Hard left, fast"}
+    ],
+    
+    "_comment_sensor": "FRONT_FACING_CAMERA provides RGB images (160x120 px, grayscale) that feed into the CNN. Simulates real-world autonomous driving perception.",
+    "sensor": ["FRONT_FACING_CAMERA"],
+    
+    "_comment_neural_network": "SHALLOW CNN architecture - faster training on CPU, good for baseline. Can be upgraded to DEEP for complex tracks.",
+    "neural_network": "DEEP_CONVOLUTIONAL_NETWORK_SHALLOW",
+    
+    "_comment_training_algorithm": "clipped_ppo (Proximal Policy Optimization) - stable, sample-efficient RL algorithm. Good for on-policy learning.",
+    "training_algorithm": "clipped_ppo",
+    
+    "_comment_action_space_type": "discrete (finite set of actions) vs continuous (infinite range). Discrete is easier to learn but less flexible.",
+    "action_space_type": "discrete",
+    
+    "version": "5"
+}
